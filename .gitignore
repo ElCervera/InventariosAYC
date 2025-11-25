@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Envs
+.env
+.venv/
+venv/
+ENV/
+env/
+
+# Bases de datos y archivos locales
+*.db
+*.sqlite
+inventario_app/database/inventario.db
+
+# OS/IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Reports y exportaciones
+*.pdf
+*.xlsx
+inventario_app/reports/*.pdf
+
+# Matplotlib cache
+.matplotlib/
