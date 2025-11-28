@@ -1,18 +1,26 @@
 import sqlite3
 import os
 
+
 class Database:
     """
     Clase principal para gestionar la conexión SQLite,
     aplicar el schema inicial y ejecutar consultas seguras.
     """
 
-    def __init__(self, db_path="inventario_app/database/inventario.db",
-                 schema_path="inventario_app/database/schema.sql"):
-        self.db_path = db_path
-        self.schema_path = schema_path
+    def __init__(self):
+        # Ruta ABSOLUTA a la carpeta models
+        BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-        # Crea carpetas si no existen
+        # Rutas absolutas de DB y schema
+        self.db_path = os.path.join(BASE_DIR, "..", "database", "inventario.db")
+        self.schema_path = os.path.join(BASE_DIR, "..", "database", "schema.sql")
+
+        # Normalizar rutas
+        self.db_path = os.path.abspath(self.db_path)
+        self.schema_path = os.path.abspath(self.schema_path)
+
+        # Crear carpeta database si no existe
         os.makedirs(os.path.dirname(self.db_path), exist_ok=True)
 
         # Inicializar DB
@@ -22,7 +30,6 @@ class Database:
     # INICIALIZACIÓN DE LA BASE DE DATOS
     # -------------------------------------------------------
     def _initialize_database(self):
-        """Crea la base de datos y aplica el schema.sql si es necesario."""
         db_exists = os.path.exists(self.db_path)
 
         conn = sqlite3.connect(self.db_path)
@@ -30,26 +37,25 @@ class Database:
         conn.commit()
 
         if not db_exists:
-            print("🔧 Creando base de datos y aplicando schema.sql...")
+            print("🔧 Creando base de datos y aplicando schema.sql…")
             self._apply_schema(conn)
 
         conn.close()
 
     def _apply_schema(self, conn):
-        """Aplica las instrucciones de schema.sql."""
-        with open(self.schema_path, "r", encoding="utf-8") as f:
-            schema_sql = f.read()
+        if not os.path.exists(self.schema_path):
+            raise FileNotFoundError(f"schema.sql no encontrado en: {self.schema_path}")
 
-        conn.executescript(schema_sql)
+        with open(self.schema_path, "r", encoding="utf-8") as f:
+            sql_script = f.read()
+
+        conn.executescript(sql_script)
         conn.commit()
 
     # -------------------------------------------------------
     # MÉTODOS DE CONSULTA
     # -------------------------------------------------------
     def execute(self, query, params=None, commit=False):
-        """
-        Ejecuta una consulta (INSERT, UPDATE, DELETE).
-        """
         params = params or []
         conn = sqlite3.connect(self.db_path)
         conn.execute("PRAGMA foreign_keys = ON;")
@@ -63,9 +69,6 @@ class Database:
         conn.close()
 
     def query_one(self, query, params=None):
-        """
-        Devuelve un solo registro.
-        """
         params = params or []
         conn = sqlite3.connect(self.db_path)
         conn.execute("PRAGMA foreign_keys = ON;")
@@ -78,9 +81,6 @@ class Database:
         return result
 
     def query_all(self, query, params=None):
-        """
-        Devuelve todos los registros.
-        """
         params = params or []
         conn = sqlite3.connect(self.db_path)
         conn.execute("PRAGMA foreign_keys = ON;")
@@ -93,9 +93,6 @@ class Database:
         return results
 
     def execute_return_id(self, query, params=None):
-        """
-        Ejecuta un INSERT y devuelve el ID de la fila creada.
-        """
         params = params or []
         conn = sqlite3.connect(self.db_path)
         conn.execute("PRAGMA foreign_keys = ON;")
@@ -109,5 +106,5 @@ class Database:
         return new_id
 
 
-# Instancia global reutilizable en todo el sistema
+# Instancia global
 db = Database()

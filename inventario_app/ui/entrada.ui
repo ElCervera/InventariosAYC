@@ -1,20 +1,82 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>EntradaPlaceholder</class>
- <widget class="QWidget" name="EntradaPlaceholder">
+ <class>EntradaView</class>
+ <widget class="QWidget" name="EntradaView">
   <property name="windowTitle">
    <string>Entradas</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
-    <widget class="QLabel" name="label">
+    <layout class="QFormLayout" name="formLayout">
+     <item row="0" column="0">
+      <widget class="QLabel" name="labelInsumo">
+       <property name="text">
+        <string>Insumo</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QComboBox" name="cboInsumo"/>
+     </item>
+     <item row="1" column="0">
+      <widget class="QLabel" name="labelCantidad">
+       <property name="text">
+        <string>Cantidad</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QLineEdit" name="txtCantidad"/>
+     </item>
+     <item row="2" column="0">
+      <widget class="QLabel" name="labelObservaciones">
+       <property name="text">
+        <string>Observaciones</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="1">
+      <widget class="QTextEdit" name="txtObservaciones"/>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QLabel" name="lblMensaje">
      <property name="text">
-      <string>Placeholder Entradas (se editará en Qt Designer)</string>
-     </property>
-     <property name="alignment">
-      <set>Qt::AlignCenter</set>
+      <string/>
      </property>
     </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayoutButtons">
+     <item>
+      <spacer name="horizontalSpacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnGuardar">
+       <property name="text">
+        <string>Guardar</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnCancelar">
+       <property name="text">
+        <string>Cancelar</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
    </item>
   </layout>
  </widget>

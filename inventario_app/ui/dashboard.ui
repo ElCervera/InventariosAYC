@@ -1,19 +1,336 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>DashboardPlaceholder</class>
- <widget class="QWidget" name="DashboardPlaceholder">
+ <class>DashboardView</class>
+ <widget class="QWidget" name="DashboardView">
   <property name="windowTitle">
    <string>Dashboard</string>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
+  <layout class="QVBoxLayout" name="layoutMain">
+   <!-- Header -->
    <item>
-    <widget class="QLabel" name="label">
-     <property name="text">
-      <string>Placeholder Dashboard (se editará en Qt Designer)</string>
-     </property>
-     <property name="alignment">
-      <set>Qt::AlignCenter</set>
-     </property>
+    <widget class="QWidget" name="headerContainer">
+     <layout class="QHBoxLayout" name="layoutHeader">
+      <item>
+       <widget class="QLabel" name="lblTitulo">
+        <property name="text">
+         <string>Dashboard de Inventarios</string>
+        </property>
+        <property name="font">
+         <font>
+          <pointsize>16</pointsize>
+          <bold>true</bold>
+         </font>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="headerSpacer">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblUsuario">
+        <property name="text">
+         <string/>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblFechaActual">
+        <property name="text">
+         <string/>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignRight|Qt::AlignVCenter</set>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <!-- New Dashboard Content Area -->
+   <item>
+    <widget class="QWidget" name="dashboardContentArea">
+     <layout class="QHBoxLayout" name="layoutDashboardContent">
+      <!-- Filters Column -->
+      <item>
+       <widget class="QWidget" name="filtersColumn">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="minimumWidth">
+         <number>200</number>
+        </property>
+        <layout class="QVBoxLayout" name="layoutFilters">
+         <item>
+          <widget class="QLabel" name="lblFiltersTitle">
+           <property name="text">
+            <string>Filtros</string>
+           </property>
+           <property name="font">
+            <font>
+             <pointsize>12</pointsize>
+             <bold>true</bold>
+            </font>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="placeholderFilterTime">
+           <property name="text">
+            <string>Filtro de Tiempo</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="placeholderFilterCategory">
+           <property name="text">
+            <string>Filtro por Categoría/Producto</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="placeholderFilterLocation">
+           <property name="text">
+            <string>Filtro por Ubicación/Almacén</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="placeholderFilterUser">
+           <property name="text">
+            <string>Filtro por Usuario/Empleado</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="placeholderFilterStatus">
+           <property name="text">
+            <string>Filtro por Estado</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="verticalSpacerFilters">
+           <property name="orientation">
+            <enum>Qt::Vertical</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>20</width>
+             <height>40</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </widget>
+      </item>
+
+      <!-- Main Content Column -->
+      <item>
+       <widget class="QWidget" name="mainContentColumn">
+        <layout class="QVBoxLayout" name="layoutMainContent">
+         <!-- General Summary KPIs -->
+         <item>
+          <widget class="QWidget" name="generalSummaryContainer">
+           <layout class="QHBoxLayout" name="layoutGeneralSummary">
+            <item>
+             <widget class="QLabel" name="placeholderTotalItems">
+              <property name="text">
+               <string>Total de Artículos en Inventario</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="placeholderTotalValue">
+              <property name="text">
+               <string>Valor Total del Inventario ($)</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="placeholderTotalReferences">
+              <property name="text">
+               <string>Número total de Referencias/Productos</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+
+         <!-- Movement and Activity & Alerts and Actions -->
+         <item>
+          <widget class="QWidget" name="middleSectionContainer">
+           <layout class="QHBoxLayout" name="layoutMiddleSection">
+            <!-- Movement and Activity -->
+            <item>
+             <widget class="QWidget" name="movementActivityContainer">
+              <layout class="QVBoxLayout" name="layoutMovementActivity">
+               <item>
+                <widget class="QLabel" name="lblMovementActivityTitle">
+                 <property name="text">
+                  <string>Movimiento y Actividad</string>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <pointsize>12</pointsize>
+                   <bold>true</bold>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="placeholderMovementChart">
+                 <property name="text">
+                  <string>Gráfico de Entradas vs. Salidas</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="placeholderTopUsed">
+                 <property name="text">
+                  <string>Top 5 Herramientas/Insumos más usados</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="placeholderLeastMobile">
+                 <property name="text">
+                  <string>Top 5 Herramientas/Insumos menos móviles</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+
+            <!-- Alerts and Actions -->
+            <item>
+             <widget class="QWidget" name="alertsActionsContainer">
+              <layout class="QVBoxLayout" name="layoutAlertsActions">
+               <item>
+                <widget class="QLabel" name="lblAlertsActionsTitle">
+                 <property name="text">
+                  <string>Alertas y Acciones</string>
+                 </property>
+                 <property name="font">
+                  <font>
+                   <pointsize>12</pointsize>
+                   <bold>true</bold>
+                  </font>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="placeholderStockMin">
+                 <property name="text">
+                  <string>Stock Mínimo Alcanzado</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="placeholderPendingReturns">
+                 <property name="text">
+                  <string>Herramientas Pendientes de Devolución</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="placeholderPendingVouchers">
+                 <property name="text">
+                  <string>Comprobantes Pendientes de Procesar</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+
+         <!-- Trends - Historic Movements -->
+         <item>
+          <widget class="QWidget" name="trendsContainer">
+           <layout class="QVBoxLayout" name="layoutTrends">
+            <item>
+             <widget class="QLabel" name="lblTrendsTitle">
+              <property name="text">
+               <string>Tendencias</string>
+              </property>
+              <property name="font">
+               <font>
+                <pointsize>12</pointsize>
+                <bold>true</bold>
+               </font>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="placeholderHistoricMovements">
+              <property name="text">
+               <string>Gráfico Histórico de Movimientos</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+
+         <!-- Historic Records Table (Últimos movimientos) -->
+         <item>
+          <widget class="QWidget" name="historicRecordsContainer">
+           <layout class="QVBoxLayout" name="layoutHistoricRecords">
+            <item>
+             <widget class="QLabel" name="lblHistoricRecordsTitle">
+              <property name="text">
+               <string>Histórico de Registros</string>
+              </property>
+              <property name="font">
+               <font>
+                <pointsize>12</pointsize>
+                <bold>true</bold>
+               </font>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QTableWidget" name="tblUltimosMovimientos">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+              <property name="rowCount">
+               <number>0</number>
+              </property>
+              <property name="columnCount">
+               <number>6</number>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
     </widget>
    </item>
   </layout>

@@ -1,38 +1,41 @@
-from typing import List, Dict, Optional
-from .database import get_connection
-
+from models.database import db
+from datetime import datetime
 
 class ProyectosModel:
-    @staticmethod
-    def create(nombre: str, codigo: str, descripcion: str = "") -> int:
-        with get_connection() as conn:
-            cur = conn.execute(
-                "INSERT INTO proyectos (nombre, codigo, descripcion) VALUES (?,?,?)",
-                (nombre, codigo, descripcion),
-            )
-            return cur.lastrowid
 
-    @staticmethod
-    def get_all() -> List[Dict]:
-        with get_connection() as conn:
-            rows = conn.execute("SELECT * FROM proyectos ORDER BY nombre ASC").fetchall()
-            return [dict(r) for r in rows]
+    def create(self, nombre, descripcion):
+        fecha = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        query = """
+            INSERT INTO proyectos (nombre, descripcion, estado, fecha_creacion)
+            VALUES (?, ?, 'ACTIVO', ?)
+        """
+        return db.execute_return_id(query, [nombre, descripcion, fecha])
 
-    @staticmethod
-    def get_by_id(proyecto_id: int) -> Optional[Dict]:
-        with get_connection() as conn:
-            row = conn.execute("SELECT * FROM proyectos WHERE id = ?", (proyecto_id,)).fetchone()
-            return dict(row) if row else None
+    def get_all(self):
+        query = "SELECT * FROM proyectos WHERE estado='ACTIVO'"
+        return db.query_all(query)
 
-    @staticmethod
-    def update(proyecto_id: int, nombre: str, codigo: str, descripcion: str) -> None:
-        with get_connection() as conn:
-            conn.execute(
-                "UPDATE proyectos SET nombre=?, codigo=?, descripcion=? WHERE id=?",
-                (nombre, codigo, descripcion, proyecto_id),
-            )
+    def get_by_id(self, proyecto_id):
+        query = "SELECT * FROM proyectos WHERE id=?"
+        return db.query_one(query, [proyecto_id])
 
-    @staticmethod
-    def delete(proyecto_id: int) -> None:
-        with get_connection() as conn:
-            conn.execute("DELETE FROM proyectos WHERE id = ?", (proyecto_id,))
+    def update(self, proyecto_id, nombre, descripcion, estado):
+        query = """
+            UPDATE proyectos
+            SET nombre=?, descripcion=?, estado=?
+            WHERE id=?
+        """
+        db.execute(query, [nombre, descripcion, estado, proyecto_id], commit=True)
+
+    def close_project(self, proyecto_id):
+        fecha = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        query = """
+            UPDATE proyectos 
+            SET estado='FINALIZADO', fecha_cierre=?
+            WHERE id=?
+        """
+        db.execute(query, [fecha, proyecto_id], commit=True)
+
+    def delete(self, proyecto_id):
+        query = "UPDATE proyectos SET estado='INACTIVO' WHERE id=?"
+        db.execute(query, [proyecto_id], commit=True)

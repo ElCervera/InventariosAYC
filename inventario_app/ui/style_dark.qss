@@ -1,0 +1,103 @@
+/* style_dark.qss - tema oscuro moderno */
+QWidget {
+    background-color: #1f1f23;
+    color: #e9eef8;
+    font-family: "Segoe UI", Roboto, Arial;
+    font-size: 12px;
+}
+
+/* Main window and containers */
+#navigation {
+    background-color: #151515;
+    border-right: 1px solid #2b2b2b;
+}
+#content {
+    background-color: #1f1f23;
+}
+
+/* Sidebar buttons */
+QPushButton {
+    background: transparent;
+    color: #dfe7f3;
+    padding: 8px 10px;
+    border-radius: 6px;
+    text-align: left;
+}
+QPushButton:hover {
+    background: #2b2b2b;
+}
+QPushButton:pressed {
+    background: #363636;
+}
+
+/* Theme switch area */
+#themeContainer {
+    padding: 8px;
+}
+
+/* KPI Cards (target by objectName) */
+#cardItemsTotales, #cardStockTotal, #cardMovMes, #cardPendientesDev {
+    background-color: #252526;
+    border-radius: 10px;
+    border: 1px solid #2f2f32;
+    padding: 12px;
+    margin: 6px;
+    min-height: 120px;
+}
+#cardItemsTotales QLabel, #cardStockTotal QLabel, #cardMovMes QLabel, #cardPendientesDev QLabel {
+    color: #e6eef8;
+}
+
+/* Value label style */
+#valueItemsTotales, #valueStockTotal, #valueMovMes, #valuePendientesDev {
+    font-size: 26px;
+    font-weight: 700;
+    margin-top: 4px;
+    margin-bottom: 6px;
+    color: #ffffff;
+}
+
+/* Titles */
+#titleItemsTotales, #titleStockTotal, #titleMovMes, #titlePendientesDev {
+    color: #bfc8d9;
+    font-size: 11px;
+}
+
+/* Chart cards */
+#chartCategorias, #chartTipos {
+    background-color: #252526;
+    border-radius: 10px;
+    border: 1px solid #2f2f32;
+    padding: 8px;
+    min-height: 260px;
+}
+
+/* Table */
+QTableWidget {
+    background-color: #232325;
+    border-radius: 8px;
+    gridline-color: #2e2e2e;
+}
+QHeaderView::section {
+    background-color: #2b2b2d;
+    color: #e6eef8;
+    padding: 6px;
+    border: none;
+    font-weight: bold;
+}
+QTableWidget::item {
+    padding: 6px;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+/* statusbar */
+QStatusBar {
+    background-color: #151515;
+    color: #9aa7bd;
+    border-top: 1px solid #2b2b2b;
+}
+
+/* small icon label */
+QLabel#lblIconTheme {
+    font-size: 18px;
+}

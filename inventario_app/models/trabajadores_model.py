@@ -1,38 +1,32 @@
-from typing import List, Dict, Optional
-from .database import get_connection
-
+from models.database import db
+from datetime import datetime
 
 class TrabajadoresModel:
-    @staticmethod
-    def create(nombre: str, documento: str, cargo: str = "") -> int:
-        with get_connection() as conn:
-            cur = conn.execute(
-                "INSERT INTO trabajadores (nombre, documento, cargo) VALUES (?,?,?)",
-                (nombre, documento, cargo),
-            )
-            return cur.lastrowid
 
-    @staticmethod
-    def get_all() -> List[Dict]:
-        with get_connection() as conn:
-            rows = conn.execute("SELECT * FROM trabajadores ORDER BY nombre ASC").fetchall()
-            return [dict(r) for r in rows]
+    def create(self, nombre, cargo):
+        fecha = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        query = """
+            INSERT INTO trabajadores (nombre, cargo, estado, fecha_registro)
+            VALUES (?, ?, 'ACTIVO', ?)
+        """
+        return db.execute_return_id(query, [nombre, cargo, fecha])
 
-    @staticmethod
-    def get_by_id(trabajador_id: int) -> Optional[Dict]:
-        with get_connection() as conn:
-            row = conn.execute("SELECT * FROM trabajadores WHERE id = ?", (trabajador_id,)).fetchone()
-            return dict(row) if row else None
+    def get_all(self):
+        query = "SELECT * FROM trabajadores WHERE estado='ACTIVO'"
+        return db.query_all(query)
 
-    @staticmethod
-    def update(trabajador_id: int, nombre: str, documento: str, cargo: str) -> None:
-        with get_connection() as conn:
-            conn.execute(
-                "UPDATE trabajadores SET nombre=?, documento=?, cargo=? WHERE id=?",
-                (nombre, documento, cargo, trabajador_id),
-            )
+    def get_by_id(self, trabajador_id):
+        query = "SELECT * FROM trabajadores WHERE id=?"
+        return db.query_one(query, [trabajador_id])
 
-    @staticmethod
-    def delete(trabajador_id: int) -> None:
-        with get_connection() as conn:
-            conn.execute("DELETE FROM trabajadores WHERE id = ?", (trabajador_id,))
+    def update(self, trabajador_id, nombre, cargo, estado):
+        query = """
+            UPDATE trabajadores
+            SET nombre=?, cargo=?, estado=?
+            WHERE id=?
+        """
+        db.execute(query, [nombre, cargo, estado, trabajador_id], commit=True)
+
+    def delete(self, trabajador_id):
+        query = "UPDATE trabajadores SET estado='INACTIVO' WHERE id=?"
+        db.execute(query, [trabajador_id], commit=True)

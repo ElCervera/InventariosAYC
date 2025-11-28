@@ -1,0 +1,70 @@
+/* === GENERAL DARK THEME === */
+QWidget {
+    background-color: #1e1e1e;
+    color: #f0f0f0;
+    font-family: 'Segoe UI';
+}
+
+/* === TITULOS === */
+#lblTitulo {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+/* === KPI CARDS === */
+.card {
+    background-color: #2b2b2b;
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid #3a3a3a;
+}
+
+.card QLabel {
+    color: #e0e0e0;
+}
+
+.valueLabel {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.titleLabel {
+    font-size: 12px;
+    color: #bbbbbb;
+}
+
+.iconLabel {
+    max-width: 46px;
+}
+
+/* === TABLE === */
+QTableWidget {
+    background-color: #2b2b2b;
+    gridline-color: #444;
+    border-radius: 8px;
+}
+
+QHeaderView::section {
+    background-color: #3a3a3a;
+    padding: 6px;
+    border: none;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+QTableWidget::item {
+    padding: 6px;
+}
+
+/* Alternancia */
+QTableWidget::item:alternate {
+    background-color: #242424;
+}
+
+/* === CHART CARDS === */
+.chartCard {
+    background-color: #2b2b2b;
+    border-radius: 12px;
+    padding: 10px;
+    border: 1px solid #3a3a3a;
+}

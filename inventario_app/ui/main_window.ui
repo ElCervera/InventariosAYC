@@ -1,22 +1,111 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>MainWindowPlaceholder</class>
- <widget class="QWidget" name="MainWindowPlaceholder">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
   <property name="windowTitle">
-   <string>Inventario AYC - Main</string>
+   <string>Inventario AYC</string>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
-   <item>
-    <widget class="QLabel" name="label">
-     <property name="text">
-      <string>Placeholder Main Window (se editará en Qt Designer)</string>
-     </property>
-     <property name="alignment">
-      <set>Qt::AlignCenter</set>
-     </property>
-    </widget>
-   </item>
-  </layout>
+
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="horizontalLayoutRoot">
+
+    <!-- ========== SIDEBAR ========== -->
+    <item>
+     <widget class="QWidget" name="navigation">
+      <property name="minimumWidth">
+       <number>180</number>
+      </property>
+
+      <layout class="QVBoxLayout" name="verticalLayoutNav">
+
+       <!-- Buttons -->
+       <item>
+        <widget class="QPushButton" name="btnEntradas">
+         <property name="text"><string>Entradas</string></property>
+        </widget>
+       </item>
+
+       <item>
+        <widget class="QPushButton" name="btnSalidas">
+         <property name="text"><string>Salidas</string></property>
+        </widget>
+       </item>
+
+       <item>
+        <widget class="QPushButton" name="btnDevoluciones">
+         <property name="text"><string>Devoluciones</string></property>
+        </widget>
+       </item>
+
+       <item>
+        <widget class="QPushButton" name="btnDashboard">
+         <property name="text"><string>Dashboard</string></property>
+        </widget>
+       </item>
+
+       <!-- Spacer -->
+       <item>
+        <spacer name="verticalSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size><width>20</width><height>40</height></size>
+         </property>
+        </spacer>
+       </item>
+
+       <!-- ========== DARK MODE SWITCH ========== -->
+       <item>
+        <widget class="QWidget" name="themeContainer">
+         <layout class="QHBoxLayout" name="layoutTheme">
+          <item>
+           <widget class="QLabel" name="lblIconTheme">
+            <property name="text"><string>🌙</string></property>
+           </widget>
+          </item>
+
+          <item>
+           <widget class="QLabel" name="lblThemeText">
+            <property name="text"><string>Modo oscuro</string></property>
+           </widget>
+          </item>
+
+          <item>
+           <!-- SWITCH BUTTON -->
+           <widget class="QCheckBox" name="switchTheme">
+            <property name="text"><string/></property>
+            <property name="checked"><bool>false</bool></property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+      </layout>
+     </widget>
+    </item>
+
+    <!-- ========== CONTENT AREA ========== -->
+    <item>
+     <widget class="QWidget" name="content">
+      <layout class="QVBoxLayout" name="verticalLayoutContent">
+       <item>
+        <widget class="QLabel" name="lblPlaceholder">
+         <property name="text"><string>Área de contenido</string></property>
+         <property name="alignment"><set>Qt::AlignCenter</set></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+   </layout>
+  </widget>
+
+  <widget class="QMenuBar" name="menubar"/>
+  <widget class="QStatusBar" name="statusbar"/>
+
  </widget>
  <resources/>
  <connections/>

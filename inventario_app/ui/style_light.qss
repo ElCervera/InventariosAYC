@@ -1,0 +1,82 @@
+/* style_light.qss - tema claro moderno */
+QWidget {
+    background-color: #fafafa;
+    color: #1f2430;
+    font-family: "Segoe UI", Roboto, Arial;
+    font-size: 12px;
+}
+
+/* Sidebar */
+#navigation {
+    background-color: #ffffff;
+    border-right: 1px solid #e6e6e6;
+}
+#content {
+    background-color: #f7f8fa;
+}
+
+/* Sidebar buttons */
+QPushButton {
+    background: transparent;
+    color: #1f2430;
+    padding: 8px 10px;
+    border-radius: 6px;
+    text-align: left;
+}
+QPushButton:hover {
+    background: #f0f3f7;
+}
+
+/* KPI Cards */
+#cardItemsTotales, #cardStockTotal, #cardMovMes, #cardPendientesDev {
+    background-color: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #e6e9ee;
+    padding: 12px;
+    margin: 6px;
+    min-height: 120px;
+}
+#cardItemsTotales QLabel, #cardStockTotal QLabel, #cardMovMes QLabel, #cardPendientesDev QLabel {
+    color: #1f2430;
+}
+
+/* Values */
+#valueItemsTotales, #valueStockTotal, #valueMovMes, #valuePendientesDev {
+    font-size: 26px;
+    font-weight: 700;
+    margin-top: 4px;
+    margin-bottom: 6px;
+    color: #0b1a2b;
+}
+
+/* Chart cards */
+#chartCategorias, #chartTipos {
+    background-color: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #e6e9ee;
+    padding: 8px;
+    min-height: 260px;
+}
+
+/* Table */
+QTableWidget {
+    background-color: #ffffff;
+    border-radius: 8px;
+    gridline-color: #ededed;
+}
+QHeaderView::section {
+    background-color: #f2f6fb;
+    color: #0b1a2b;
+    padding: 6px;
+    border: none;
+    font-weight: bold;
+}
+QTableWidget::item {
+    padding: 6px;
+    border-bottom: 1px solid #f2f4f7;
+}
+
+/* theme icon */
+QLabel#lblIconTheme {
+    font-size: 18px;
+}

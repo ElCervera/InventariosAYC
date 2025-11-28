@@ -1,39 +1,116 @@
-from typing import List, Dict, Optional
-from .database import get_connection
-
+from models.database import db
+from models.items_model import ItemsModel
+from models.historial_model import HistorialModel
+from datetime import datetime
 
 class MovimientosModel:
-    @staticmethod
-    def create(tipo: str, insumo_id: int, cantidad: int, proyecto_id: Optional[int] = None,
-               trabajador_id: Optional[int] = None, observacion: str = "") -> int:
-        with get_connection() as conn:
-            cur = conn.execute(
-                "INSERT INTO movimientos (tipo, insumo_id, proyecto_id, trabajador_id, cantidad, observacion) "
-                "VALUES (?,?,?,?,?,?)",
-                (tipo, insumo_id, proyecto_id, trabajador_id, cantidad, observacion),
-            )
-            return cur.lastrowid
 
-    @staticmethod
-    def get_all() -> List[Dict]:
-        with get_connection() as conn:
-            rows = conn.execute(
-                "SELECT m.*, i.nombre AS insumo_nombre, p.nombre AS proyecto_nombre, t.nombre AS trabajador_nombre "
-                "FROM movimientos m "
-                "LEFT JOIN insumos i ON i.id = m.insumo_id "
-                "LEFT JOIN proyectos p ON p.id = m.proyecto_id "
-                "LEFT JOIN trabajadores t ON t.id = m.trabajador_id "
-                "ORDER BY m.fecha DESC"
-            ).fetchall()
-            return [dict(r) for r in rows]
+    def __init__(self):
+        self.items_model = ItemsModel()
+        self.historial = HistorialModel()
 
-    @staticmethod
-    def get_by_id(movimiento_id: int) -> Optional[Dict]:
-        with get_connection() as conn:
-            row = conn.execute("SELECT * FROM movimientos WHERE id = ?", (movimiento_id,)).fetchone()
-            return dict(row) if row else None
+    # ----------------------------------------------------
+    # ENTRADAS
+    # ----------------------------------------------------
+    def crear_entrada(self, item_id, cantidad, observaciones=""):
+        fecha = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-    @staticmethod
-    def delete(movimiento_id: int) -> None:
-        with get_connection() as conn:
-            conn.execute("DELETE FROM movimientos WHERE id = ?", (movimiento_id,))
+        # Registrar movimiento
+        query = """
+            INSERT INTO movimientos
+            (tipo, item_id, cantidad, fecha, observaciones)
+            VALUES ('ENTRADA', ?, ?, ?, ?)
+        """
+        db.execute(query, [item_id, cantidad, fecha, observaciones], commit=True)
+
+        # Actualizar stock
+        item = self.items_model.get_by_id(item_id)
+        nuevo_stock = item[5] + cantidad  # columna 5 = stock
+        self.historial.registrar(item_id, item[5], nuevo_stock, "ENTRADA")
+        self.items_model.update_stock(item_id, nuevo_stock)
+
+    # ----------------------------------------------------
+    # SALIDAS
+    # ----------------------------------------------------
+    def crear_salida(self, item_id, proyecto_id, trabajador_id, cantidad, observaciones=""):
+        fecha = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+        # Registrar movimiento
+        query = """
+            INSERT INTO movimientos
+            (tipo, item_id, proyecto_id, trabajador_id, cantidad, fecha, observaciones)
+            VALUES ('SALIDA', ?, ?, ?, ?, ?, ?)
+        """
+        db.execute(query, [item_id, proyecto_id, trabajador_id, cantidad, fecha, observaciones], commit=True)
+
+        # Actualizar stock y gastados
+        item = self.items_model.get_by_id(item_id)
+        nuevo_stock = item[5] - cantidad
+        self.historial.registrar(item_id, item[5], nuevo_stock, "SALIDA")
+        self.items_model.update_stock(item_id, nuevo_stock)
+        self.items_model.add_gastados(item_id, cantidad)    
+
+    # ----------------------------------------------------
+    # DEVOLUCIONES
+    # ----------------------------------------------------
+    def crear_devolucion(self, item_id, proyecto_id, trabajador_id, cantidad, observaciones=""):        
+        fecha = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+        query = """
+            INSERT INTO movimientos
+            (tipo, item_id, proyecto_id, trabajador_id, cantidad, fecha, observaciones)
+            VALUES ('DEVOLUCION', ?, ?, ?, ?, ?, ?)
+        """
+        db.execute(query, [item_id, proyecto_id, trabajador_id, cantidad, fecha, observaciones], commit=True)
+
+        # Ajustar stock
+        item = self.items_model.get_by_id(item_id)
+        nuevo_stock = item[5] + cantidad
+        self.historial.registrar(item_id, item[5], nuevo_stock, "DEVOLUCION")
+        self.items_model.update_stock(item_id, nuevo_stock)
+
+    # ----------------------------------------------------
+    # CONSULTAS
+    # ----------------------------------------------------
+    def get_all(self):
+        query = "SELECT * FROM movimientos ORDER BY fecha DESC"
+        return db.query_all(query)
+
+    def get_by_item(self, item_id):
+        query = "SELECT * FROM movimientos WHERE item_id=? ORDER BY fecha DESC"
+        return db.query_all(query, [item_id])
+
+    def get_recent(self, limit=30):
+        query = "SELECT * FROM movimientos ORDER BY fecha DESC LIMIT ?"
+        return db.query_all(query, [limit])
+
+    def count_pending_devoluciones(self):
+        query = """
+            SELECT IFNULL(SUM(ci.cantidad - ci.cantidad_devuelta), 0)
+            FROM comprobante_items ci
+            JOIN comprobantes c ON ci.comprobante_id = c.id
+            WHERE c.tipo = 'SALIDA' AND ci.cantidad_devuelta < ci.cantidad
+        """
+        result = db.query_one(query)
+        return result[0] if result else 0
+
+    def get_last(self, limit=10):
+        query = """
+            SELECT
+                m.tipo,
+                c.numero,
+                m.fecha,
+                p.nombre AS proyecto_nombre,
+                t.nombre AS trabajador_nombre,
+                GROUP_CONCAT(i.descripcion || ' (' || ci.cantidad || ')') AS items_description
+            FROM movimientos m
+            LEFT JOIN comprobantes c ON m.comprobante_id = c.id
+            LEFT JOIN proyectos p ON m.proyecto_id = p.id
+            LEFT JOIN trabajadores t ON m.trabajador_id = t.id
+            LEFT JOIN comprobante_items ci ON c.id = ci.comprobante_id
+            LEFT JOIN items i ON ci.item_id = i.item_id
+            GROUP BY m.id
+            ORDER BY m.fecha DESC
+            LIMIT ?
+        """
+        return db.query_all(query, [limit])
